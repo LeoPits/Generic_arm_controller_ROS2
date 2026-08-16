@@ -101,12 +101,3 @@
 	path = ros2_ws/src/mobile/olvx_descriptions_module
 	url = https://github.com/olive-robotics/olvx_descriptions_module.git
 	branch = main
-
-# ============================================================
-# Project-owned (JOiiNT-LAB's own code, kept as a submodule for
-# its own independent versioning/history - stays flat at
-# ros2_ws/src/, not nested under a vendor category)
-# ============================================================
-[submodule "ros2_ws/src/generic_arm_controller"]
-	path = ros2_ws/src/generic_arm_controller
-	url = git@github.com:JOiiNT-LAB/generic_arm_controller.git

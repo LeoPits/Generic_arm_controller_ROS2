@@ -196,7 +196,7 @@ Generic_arm_controller_ROS2/
     ├── src/                           # Package source code
     │   │
     │   ├── arm_gz_bringup/            # ── project-owned ── Per-robot Gazebo bringup (ur10e, fr3, ...)
-    │   ├── generic_arm_controller/    # Robot-agnostic IK/FK/gripper/task control (submodule, project-owned)
+    │   ├── generic_arm_controller/    # Robot-agnostic IK/FK/gripper/task control (project-owned)
     │   ├── generic_arm_interfaces/    # Shared srv definitions (GripperCommand, SavePose) - robot-agnostic
     │   ├── llm_app/                   # LLM natural-language application
     │   ├── llm_app_skill_msgs/        # LLM skill messages
@@ -253,7 +253,8 @@ Generic_arm_controller_ROS2/
 | `std_skills` | `hri/` | Robotics standard skills | ros4hri |
 | `launch_pal` | `hri/` | PAL launch utilities (skill lifecycle, used by `llm_app`) | pal-robotics |
 | `olvx_descriptions_module` | `mobile/` | Olive AGV component descriptions | olive-robotics |
-| `generic_arm_controller` | top level | Robot-agnostic IK/FK/gripper/task control (project-owned) | JOiiNT-LAB |
+
+`generic_arm_controller` (top level) is not a submodule here — its code is vendored directly in this repo.
 
 `*` = declared in `.gitmodules` but not currently checked out.
 
