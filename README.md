@@ -213,7 +213,7 @@ Generic_arm_controller_ROS2/
     │   │   └── robotiq/               #   ros2_robotiq_gripper
     │   │
     │   ├── vision/                    # ── vendor: cameras/markers/calibration ──
-    │   │                              #   aruco_ros, handeye_ros2
+    │   │                              #   aruco_ros (submodule), handeye_ros2 (vendored in-tree)
     │   │
     │   ├── hri/                       # ── vendor: ROS4HRI + PAL launch utilities ──
     │   │                              #   hri_msgs, hri_rviz, std_skills, launch_pal,
@@ -246,7 +246,6 @@ Generic_arm_controller_ROS2/
 | `softhand_industry`* | `grippers/qb_softhand/` | QB Softhand Industry variant | JOiiNT-LAB |
 | `ros2_robotiq_gripper` | `grippers/robotiq/` | Robotiq gripper description/driver | PickNikRobotics |
 | `aruco_ros` | `vision/` | ArUco marker detection | pal-robotics |
-| `handeye_ros2` | `vision/` | Hand-eye camera calibration | JOiiNT-LAB |
 | `hri_msgs`, `hri_rviz` | `hri/` | Human-Robot Interaction modules | ros4hri |
 | `hri_actions_msgs`* | `hri/` | HRI actions | ros4hri |
 | `human_description`* | `hri/` | Human body URDF | ros4hri |
@@ -254,7 +253,7 @@ Generic_arm_controller_ROS2/
 | `launch_pal` | `hri/` | PAL launch utilities (skill lifecycle, used by `llm_app`) | pal-robotics |
 | `olvx_descriptions_module` | `mobile/` | Olive AGV component descriptions | olive-robotics |
 
-`generic_arm_controller` (top level) is not a submodule here — its code is vendored directly in this repo.
+`generic_arm_controller` (top level) and `handeye_ros2` (`vision/`) are not submodules here — their code is vendored directly in this repo.
 
 `*` = declared in `.gitmodules` but not currently checked out.
 

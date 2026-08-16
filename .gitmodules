@@ -66,9 +66,6 @@
 [submodule "ros2_ws/src/aruco_ros"]
 	path = ros2_ws/src/vision/aruco_ros
 	url = https://github.com/LeoPits/aruco_ros.git
-[submodule "ros2_ws/src/handeye_ros2"]
-	path = ros2_ws/src/vision/handeye_ros2
-	url = git@github.com:JOiiNT-LAB/handeye_ros2.git
 
 # ============================================================
 # HRI (ROS4HRI stack + PAL launch utilities)
