@@ -1,0 +1,68 @@
+version: "3.9"
+
+services:
+  ros2_humble:
+    build:
+      context: .
+      dockerfile: Dockerfile  # 👈 AGGIUNTO: Dice al compose di usare il file Doosan
+    image: generic_arm_controller_ros2:v2  # 👈 AGGIUNTO: Forza questo nome esatto per l'immagine!
+    container_name: ros2_humble_vulcanexus_v2 
+    
+    privileged: true
+    network_mode: host 
+    ipc: host           # Risolve i crash Signal -6 di FastDDS
+    pid: host           # Permette una migliore gestione dei segnali tra i nodi
+    
+    # Configurazione Real-Time e Memoria
+    # NOTA Franka Research 3 (FCI/libfranka): questi privilegi (privileged, network_mode: host,
+    # cap_add SYS_NICE/IPC_LOCK, ulimits rtprio) sono necessari ma non sufficienti per il robot
+    # reale: l'HOST deve avere un kernel PREEMPT_RT installato, altrimenti libfranka va in
+    # timeout UDP. Il robot va raggiunto sulla sua rete dedicata (default franka_bringup: 172.16.0.3).
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      rtprio:
+        soft: 99
+        hard: 99
+    
+    cap_add:
+      - SYS_NICE        # Permette di cambiare la priorità dei processi
+      - IPC_LOCK        # Permette di bloccare la memoria condivisa
+    
+    security_opt:
+      - seccomp:unconfined # Evita restrizioni sulle chiamate di sistema real-time
+
+    runtime: nvidia
+    # environment:
+    #   - DISPLAY=${DISPLAY}
+    #   - QT_X11_NO_MITSHM=1
+    #   - NVIDIA_VISIBLE_DEVICES=all
+    #   - NVIDIA_DRIVER_CAPABILITIES=all
+    #   - PULSE_SERVER=unix:/run/user/1000/pulse/native
+    #   # Forza ROS 2 a usare l'interfaccia corretta se necessario
+    #   - RMW_IMPLEMENTATION=rmw_fastrtps_cpp 
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      # --- AGGIUNTE FONDAMENTALI ---
+      - OGRE_RTT_MODE=Copy
+      - MESA_GL_VERSION_OVERRIDE=3.3
+      - MESA_GLSL_VERSION_OVERRIDE=330
+      # ----------------------------
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./ros2_ws:/home/rosuser/ros2_ws
+      - /run/user/1000/pulse/native:/run/user/1000/pulse/native
+      - /run/user/1000/pulse/cookie:/run/user/1000/pulse/cookie:ro 
+      - /dev:/dev
+      - /dev/shm:/dev/shm # Condivisione memoria per FastDDS
+    
+    stdin_open: true
+    tty: true
+    user: rosuser 
+    platform: linux/amd64
+    entrypoint: /entrypoint.sh

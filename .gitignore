@@ -1,0 +1,12 @@
+# ROS2 build files
+build/
+install/
+log/
+.colcon/
+
+# OS / IDE files
+*.swp
+*.swo
+*.DS_Store
+*.vscode/
+*.idea/

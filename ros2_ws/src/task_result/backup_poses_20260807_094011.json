@@ -1,0 +1,68 @@
+[
+    {
+        "task_type": "move",
+        "task_name": "save_current_position",
+        "type": "absolute",
+        "source_frame": "base_link",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": 0.7494643934376197,
+                "y": -3.910650579677844e-06,
+                "z": 0.7992311233331897
+            },
+            "rotation": {
+                "x": -1.2169577428082185e-06,
+                "y": 0.9999999899048851,
+                "z": -2.6666538569612872e-05,
+                "w": 0.00013956233217821444
+            }
+        }
+    },
+    {
+        "task_type": "move",
+        "task_name": "default_pose",
+        "type": "relative",
+        "source_frame": "aruco_marker",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": -0.06088573028287439,
+                "y": 0.1283726676425813,
+                "z": 0.40064042667338784
+            },
+            "rotation": {
+                "x": -0.7067532454543123,
+                "y": 0.7074598474927165,
+                "z": 0.0001270228689141421,
+                "w": 0.0006309441890244618
+            }
+        }
+    },
+    {
+        "task_type": "gripper",
+        "command": "close",
+        "position": 1.0,
+        "gripper_type": "robotiq"
+    },
+    {
+        "task_type": "move",
+        "task_name": "default_pose",
+        "type": "absolute",
+        "source_frame": "base_link",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": 0.6995023212243601,
+                "y": -3.3215257969165424e-05,
+                "z": 0.8492088266792597
+            },
+            "rotation": {
+                "x": -5.9825341741452335e-06,
+                "y": 0.9999999906254479,
+                "z": -2.6432024827655686e-05,
+                "w": 0.00013421870750615294
+            }
+        }
+    }
+]

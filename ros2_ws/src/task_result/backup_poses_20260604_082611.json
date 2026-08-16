@@ -1,0 +1,62 @@
+[
+    {
+        "task_type": "move",
+        "task_name": "with_respect_to_marker",
+        "type": "relative",
+        "source_frame": "aruco_marker",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": -0.17707263311932095,
+                "y": -0.06587891233542897,
+                "z": 0.49826786963324166
+            },
+            "rotation": {
+                "x": -0.7069975355352676,
+                "y": 0.7072085387448767,
+                "z": -0.0032500299981844307,
+                "w": -6.912600933856175e-05
+            }
+        }
+    },
+    {
+        "task_type": "move",
+        "task_name": "default_pose",
+        "type": "absolute",
+        "source_frame": "base_link",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": 0.49971255901168654,
+                "y": -0.44969980970523526,
+                "z": 0.69914890526608
+            },
+            "rotation": {
+                "x": 5.3146333630961805e-06,
+                "y": 0.99999998621446,
+                "z": -8.202379579745382e-05,
+                "w": 0.00014427380702599737
+            }
+        }
+    },
+    {
+        "task_type": "move",
+        "task_name": "save_pose_0",
+        "type": "absolute",
+        "source_frame": "base_link",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": 0.7001537893575828,
+                "y": -0.2000585308478609,
+                "z": 0.25084584123797593
+            },
+            "rotation": {
+                "x": -5.0599288480881694e-06,
+                "y": 0.9999999823171335,
+                "z": 1.200905680814217e-05,
+                "w": -0.00018760573652311664
+            }
+        }
+    }
+]

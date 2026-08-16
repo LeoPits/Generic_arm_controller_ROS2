@@ -1,0 +1,120 @@
+[
+    {
+        "task_type": "gripper",
+        "command": "open",
+        "position": 1.0,
+        "gripper_type": "rg2"
+    },
+    {
+        "task_type": "move",
+        "task_name": "arm_position",
+        "type": "absolute",
+        "source_frame": "base_link",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": 0.6990900199537025,
+                "y": -0.0002521615845404192,
+                "z": 0.5498349554246243
+            },
+            "rotation": {
+                "x": -4.5432197852240784e-05,
+                "y": 0.9999999975844893,
+                "z": 1.731364809425594e-05,
+                "w": 4.967065896363654e-05
+            }
+        }
+    },
+    {
+        "task_type": "move",
+        "task_name": "default_pose",
+        "type": "absolute",
+        "source_frame": "base_link",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": 0.7001169543994499,
+                "y": 1.214399003967889e-05,
+                "z": 0.2508742486879109
+            },
+            "rotation": {
+                "x": 1.756777881853525e-06,
+                "y": 0.9999999833933175,
+                "z": 4.282116975958474e-05,
+                "w": -0.00017713448518898934
+            }
+        }
+    },
+    {
+        "task_type": "gripper",
+        "command": "close",
+        "position": 1.0,
+        "gripper_type": "rg2"
+    },
+    {
+        "task_type": "move",
+        "task_name": "default_pose",
+        "type": "absolute",
+        "source_frame": "base_link",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": 0.450634462591132,
+                "y": 0.0006611906627729399,
+                "z": 0.5998998869523919
+            },
+            "rotation": {
+                "x": 7.524131226863698e-05,
+                "y": 0.9999999955294722,
+                "z": -5.690912241388126e-05,
+                "w": 6.415023071870215e-06
+            }
+        }
+    },
+    {
+        "task_type": "move",
+        "task_name": "default_pose",
+        "type": "absolute",
+        "source_frame": "base_link",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": 0.6490677557440026,
+                "y": -0.2998481010716472,
+                "z": 0.40018125294957074
+            },
+            "rotation": {
+                "x": -4.778230500190311e-05,
+                "y": 0.9999999982505319,
+                "z": 2.9785257773437192e-05,
+                "w": 1.8128047733824922e-05
+            }
+        }
+    },
+    {
+        "task_type": "gripper",
+        "command": "open",
+        "position": 1.0,
+        "gripper_type": "rg2"
+    },
+    {
+        "task_type": "move",
+        "task_name": "default_pose",
+        "type": "absolute",
+        "source_frame": "base_link",
+        "target_frame": "tool0",
+        "transform": {
+            "translation": {
+                "x": 0.648472682754855,
+                "y": -0.2992801981571772,
+                "z": 0.40066354151764505
+            },
+            "rotation": {
+                "x": -1.5810387691100705e-05,
+                "y": 0.9999999969622744,
+                "z": 6.735833597375019e-05,
+                "w": -3.589341898788321e-05
+            }
+        }
+    }
+]

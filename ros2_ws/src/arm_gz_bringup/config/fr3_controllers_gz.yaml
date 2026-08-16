@@ -1,0 +1,39 @@
+# Il tipo di controller viene passato dal launch file via spawner --controller-type
+# (franka_gazebo_bringup non permette di aggiungerlo alla config iniziale del controller_manager,
+# che è baked-in nell'xacro): qui solo i parametri del controller stesso.
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - fr3_joint1
+      - fr3_joint2
+      - fr3_joint3
+      - fr3_joint4
+      - fr3_joint5
+      - fr3_joint6
+      - fr3_joint7
+    command_interfaces:
+      # command_interface "position"/"velocity" di gz_ros2_control non applica il comando alla
+      # fisica in questa sim (bug noto upstream, vedi franka_arm.ros2_control.xacro:40-42 /
+      # https://github.com/ros-controls/gz_ros2_control/issues/343) -> serve "effort", con PID
+      # sotto (franka_gazebo_hardware fa già la gravity compensation, qui solo il tracking).
+      - effort
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 100.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    constraints:
+      stopped_velocity_tolerance: 0.2
+      goal_time: 0.0
+    gains:
+      # Punto di partenza per l'ordine di grandezza: guadagni impedance FR3 già usati da Franka
+      # in franka_gazebo_bringup/config/franka_gazebo_controllers.yaml (joint_impedance_example_controller,
+      # k_gains/d_gains) - da tarare per iterazione, non sono direttamente gli stessi PID.
+      fr3_joint1: {p: 24.0, d: 2.0, i: 0.0}
+      fr3_joint2: {p: 24.0, d: 2.0, i: 0.0}
+      fr3_joint3: {p: 24.0, d: 2.0, i: 0.0}
+      fr3_joint4: {p: 24.0, d: 1.0, i: 0.0}
+      fr3_joint5: {p: 10.0, d: 1.0, i: 0.0}
+      fr3_joint6: {p: 6.0, d: 1.0, i: 0.0}
+      fr3_joint7: {p: 2.0, d: 0.5, i: 0.0}

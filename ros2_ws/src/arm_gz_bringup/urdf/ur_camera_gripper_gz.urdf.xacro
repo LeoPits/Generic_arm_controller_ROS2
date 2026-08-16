@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur_camera_gripper">
+
+  <xacro:arg name="prefix" default=""/>
+  <xacro:arg name="ur_type" default="ur10e"/>
+  <xacro:arg name="name" default="ur"/>
+  <xacro:arg name="sim_ignition" default="false"/>
+  <xacro:arg name="simulation_controllers" default=""/>
+  <xacro:arg name="safety_limits" default="false"/>
+  <xacro:arg name="safety_pos_margin" default="0.15"/>
+  <xacro:arg name="safety_k_position" default="20"/>
+
+  <xacro:include filename="$(find ur_description)/urdf/ur.urdf.xacro"/>
+
+  <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_85_macro.urdf.xacro"/>
+
+  <link name="camera_link">
+    <visual><geometry><box size="0.03 0.03 0.03"/></geometry></visual>
+    <collision><geometry><box size="0.03 0.03 0.03"/></geometry></collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="tool0"/>
+    <child link="camera_link"/>
+    <origin xyz="-0.03551543 -0.05765755 0.01297729" rpy="0 -1.5708 1.5708"/>
+  </joint>
+
+  <xacro:robotiq_gripper
+    name="robotiq_85"
+    prefix=""
+    parent="tool0"
+    include_ros2_control="false"
+  >
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:robotiq_gripper>
+
+  <!-- DIAGNOSTICO: disabilita self-collision sui link del gripper per verificare se un
+       contatto interno (es. knuckle contro base_link) sta assorbendo la coppia comandata. -->
+  <gazebo reference="robotiq_85_base_link"><self_collide>0</self_collide></gazebo>
+  <gazebo reference="robotiq_85_left_knuckle_link"><self_collide>0</self_collide></gazebo>
+  <gazebo reference="robotiq_85_right_knuckle_link"><self_collide>0</self_collide></gazebo>
+  <gazebo reference="robotiq_85_left_finger_link"><self_collide>0</self_collide></gazebo>
+  <gazebo reference="robotiq_85_right_finger_link"><self_collide>0</self_collide></gazebo>
+  <gazebo reference="robotiq_85_left_inner_knuckle_link"><self_collide>0</self_collide></gazebo>
+  <gazebo reference="robotiq_85_right_inner_knuckle_link"><self_collide>0</self_collide></gazebo>
+  <gazebo reference="robotiq_85_left_finger_tip_link"><self_collide>0</self_collide></gazebo>
+  <gazebo reference="robotiq_85_right_finger_tip_link"><self_collide>0</self_collide></gazebo>
+
+  <!-- Gripper ros2_control: usa IgnitionSystem per Ignition Gazebo -->
+  <ros2_control name="RobotiqGripperHardware" type="system">
+    <hardware>
+      <plugin>ign_ros2_control/IgnitionSystem</plugin>
+    </hardware>
+    <joint name="robotiq_85_left_knuckle_joint">
+      <command_interface name="position" />
+      <command_interface name="velocity" />
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <!-- Multiplier allineati al tag <mimic> nativo di robotiq_2f_85_macro.urdf.xacro
+         (right_knuckle, right_inner_knuckle e right_finger_tip avevano il segno invertito). -->
+    <joint name="robotiq_85_right_knuckle_joint">
+      <param name="mimic">robotiq_85_left_knuckle_joint</param>
+      <param name="multiplier">-1.0</param>
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="robotiq_85_left_inner_knuckle_joint">
+      <param name="mimic">robotiq_85_left_knuckle_joint</param>
+      <param name="multiplier">1.0</param>
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="robotiq_85_right_inner_knuckle_joint">
+      <param name="mimic">robotiq_85_left_knuckle_joint</param>
+      <param name="multiplier">-1.0</param>
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="robotiq_85_left_finger_tip_joint">
+      <param name="mimic">robotiq_85_left_knuckle_joint</param>
+      <param name="multiplier">-1.0</param>
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="robotiq_85_right_finger_tip_joint">
+      <param name="mimic">robotiq_85_left_knuckle_joint</param>
+      <param name="multiplier">1.0</param>
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <!-- Camera Ignition Gazebo: il sistema Sensors gestisce automaticamente la pubblicazione.
+       Usa ros_gz_bridge per bridgare su ROS2:
+       ros2 run ros_gz_bridge parameter_bridge
+         /world/empty/model/ur/link/camera_link/sensor/realsense_sensor/image@sensor_msgs/msg/Image[ignition.msgs.Image -->
+  <gazebo reference="camera_link">
+    <sensor name="realsense_sensor" type="camera">
+      <always_on>true</always_on>
+      <update_rate>30.0</update_rate>
+      <topic>/camera_sensor/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.518436</horizontal_fov>
+        <image>
+          <width>800</width>
+          <height>600</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip><near>0.01</near><far>8.0</far></clip>
+        <noise><type>gaussian</type><mean>0.0</mean><stddev>0.001</stddev></noise>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <link name="gripper_tcp"/>
+  <joint name="gripper_tcp_joint" type="fixed">
+    <parent link="tool0"/>
+    <child link="gripper_tcp"/>
+    <origin xyz="0 0 0.145" rpy="0 0 0"/>
+  </joint>
+
+</robot>
